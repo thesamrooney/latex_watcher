@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+  latex-builder:
+    image: my-latex-watcher:latest
+    volumes:
+      - ${PWD}:/workspace
+    command: python3 /watch_latex.py
