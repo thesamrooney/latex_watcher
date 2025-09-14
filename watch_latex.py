@@ -17,12 +17,13 @@ class LatexBuildHandler(FileSystemEventHandler):
 
     def find_main_tex(self):
         """Find the main .tex file in the workspace directory."""
+        viable_file = None
         for file in os.listdir(self.workspace_dir):
             if file.endswith('.tex'):
-                if file.lower() == 'main.tex':
+                viable_file = file  # Fallback to first .tex file found
+                if file == "main.tex":
                     return file
-                return file  # Fallback to first .tex file found
-        return None
+        return viable_file
 
     def build_latex(self, tex_file):
         """Run latexmk to build the LaTeX project."""
@@ -58,7 +59,13 @@ class LatexBuildHandler(FileSystemEventHandler):
         if main_tex:
             self.build_latex(main_tex)
         else:
-            logger.error("No .tex file found in /workspace")
+            logger.error("No .tex file found in /workspace - waiting 1s and trying again")
+            time.sleep(1)
+            main_tex = self.find_main_tex()
+            if main_tex:
+                self.build_latex(main_tex)
+            else:
+                logger.error("No .tex file found after delaying!")
 
 def main():
     workspace_dir = '/workspace'

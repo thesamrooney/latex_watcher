@@ -4,7 +4,7 @@
 set -e
 
 # Path to the Git repository containing docker-compose.yaml
-REPO_DIR="$HOME/git/latex-docker"
+REPO_DIR="$HOME/git/latex_watcher"
 
 # Check if docker-compose.yaml exists in the repo
 if [ ! -f "$REPO_DIR/docker-compose.yaml" ]; then
@@ -20,4 +20,4 @@ fi
 
 # Run docker compose with the config from REPO_DIR, mapping current directory to /workspace
 echo "Starting LaTeX watcher in $(pwd)"
-docker compose -f "$REPO_DIR/docker-compose.yaml" up
+sudo docker compose -f "$REPO_DIR/docker-compose.yaml" up
