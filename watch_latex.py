@@ -47,10 +47,11 @@ class LatexBuildHandler(FileSystemEventHandler):
         # Ignore directories and temporary files
         if event.is_directory or event.src_path.endswith(('.aux', '.log', '.out', '.pdf', '.fls', '.fdb_latexmk')):
             return
-
         current_time = time.time()
         if current_time - self.last_event_time < self.debounce_interval:
             return  # Debounce rapid changes
+
+        time.sleep(0.5) # debounce intermediate save formats
 
         self.last_event_time = current_time
         logger.info(f"Detected change in {event.src_path}")
